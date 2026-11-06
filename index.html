@@ -93,7 +93,74 @@ h1,h2{letter-spacing:-.02em}
 .story .eyebrow{font-size:.7rem;margin:0 0 6px}
 .hero .scroll{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;transition:box-shadow .25s}
+.faq details[open]{box-shadow:0 14px 34px -22px rgba(0,0,0,.45)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 22px;cursor:pointer;list-style:none;font-weight:700;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:1.6rem;line-height:1;color:var(--pri);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0;padding:0 22px 18px;color:var(--mute)}
+@media(max-width:799px){.faq summary{padding:12px 16px;font-size:.98rem}.faq details p{padding:0 16px 16px;font-size:.95rem}}
+.lnk.faq-more{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:10px 22px;border-radius:999px;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid var(--pri);color:var(--ink);text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.lnk.faq-more:hover{background:var(--ink);color:var(--bg1);text-decoration:none;transform:translateY(-2px)}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Tiene algún costo? ¿Pagan por el material?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. El tambor es gratuito y no tiene costo para nadie. El material se entrega como donación: no se paga por él, porque lo vemos como reciclaje."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Quién puede pedir un tambor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Condominios, comunidades, pubs, establecimientos, parques y organizaciones, y también personas particulares en sus casas, en Temuco y alrededores."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué puedo depositar y cómo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Latas de aluminio de bebidas (cervezas, jugos y gaseosas) y papel de aluminio usado, todo en un mismo contenedor. No es necesario lavarlas, y pueden ir enteras o aplastadas, como te acomode. Si tienes dudas con otro material, pregúntanos por WhatsApp."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué tamaño tiene el tambor y cuánto espacio necesita?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mide 1,15 m de alto por 0,70 m de ancho y tiene una capacidad de 270 litros. Cabe fácilmente en un espacio de 1 x 1 m."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo y cuándo retiran el material?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Retiramos cuando el tambor está lleno hasta 3/4. Entonces coordinamos el retiro directamente por teléfono, en un día y horario que acomode tanto a ti como a RECILAT TCO, para su posterior reciclaje."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo solicito un tambor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Escríbenos por WhatsApp al +56 9 6204 2769 o al correo recilattco@gmail.com y coordinamos la instalación del contenedor."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div id="glow"></div>
@@ -148,6 +215,43 @@ h1,h2{letter-spacing:-.02em}
 <section id="beneficios" class="sc plain"><div class="wide"><div class="head"><p class="eyebrow rv">Beneficios para tu comunidad</p><h2 class="rv">Un sistema limpio, ordenado y sin costo para ti.</h2></div><div class="grid"><article class="card rv"><h3>Contenedores gratuitos</h3><p>Facilitamos un contenedor metálico para depositar latas y papel de aluminio, sin costo.</p></article><article class="card rv"><h3>Retiro del material</h3><p>RECILAT TCO coordina el retiro del material recolectado para su posterior reciclaje.</p></article><article class="card rv"><h3>Colaboración ambiental</h3><p>Ayudas a que el aluminio tenga una nueva vida y a mantener tu entorno más limpio.</p></article></div></div></section>
 
 <section id="aceptamos" class="sc plain"><div class="wide"><div class="head"><p class="eyebrow rv">Clasificación</p><h2 class="rv">Qué aceptamos en el contenedor.</h2><p class="lead rv">Un solo contenedor para estos dos materiales.</p></div><div class="grid g2"><article class="card mat rv"><h3>Latas de bebidas</h3><p>Latas de aluminio de cervezas, jugos y gaseosas.</p><span class="chip lime">Aluminio</span></article><article class="card mat rv"><h3>Papel de aluminio</h3><p>Papel de aluminio usado.</p><span class="chip lime">Aluminio</span></article></div><div class="warn rv"><strong>Solo latas y papel aluminio en un solo contenedor</strong><span>Te compartimos las indicaciones para depositar el material.</span></div><p class="rv"><a class="lnk" data-wa data-m="Hola, tengo una duda sobre un material de reciclaje." href="https://wa.me/56962042769">¿Dudas con un material? Pregúntanos por WhatsApp →</a></p></div></section>
+
+<section id="preguntas" class="sc plain">
+  <div class="wide">
+    <div class="head">
+      <p class="eyebrow rv">Preguntas frecuentes</p>
+      <h2 class="rv">Resolvemos tus dudas antes de empezar.</h2>
+    </div>
+    <div class="faq rv">
+      <details>
+        <summary>¿Tiene algún costo? ¿Pagan por el material?</summary>
+        <p>No. El tambor es gratuito y no tiene costo para nadie. El material se entrega como donación: no se paga por él, porque lo vemos como reciclaje.</p>
+      </details>
+      <details>
+        <summary>¿Quién puede pedir un tambor?</summary>
+        <p>Condominios, comunidades, pubs, establecimientos, parques y organizaciones, y también personas particulares en sus casas, en Temuco y alrededores.</p>
+      </details>
+      <details>
+        <summary>¿Qué puedo depositar y cómo?</summary>
+        <p>Latas de aluminio de bebidas (cervezas, jugos y gaseosas) y papel de aluminio usado, todo en un mismo contenedor. No es necesario lavarlas, y pueden ir enteras o aplastadas, como te acomode. Si tienes dudas con otro material, pregúntanos por WhatsApp.</p>
+      </details>
+      <details>
+        <summary>¿Qué tamaño tiene el tambor y cuánto espacio necesita?</summary>
+        <p>Mide 1,15 m de alto por 0,70 m de ancho y tiene una capacidad de 270 litros. Cabe fácilmente en un espacio de 1 x 1 m.</p>
+      </details>
+      <details>
+        <summary>¿Cómo y cuándo retiran el material?</summary>
+        <p>Retiramos cuando el tambor está lleno hasta 3/4. Entonces coordinamos el retiro directamente por teléfono, en un día y horario que acomode tanto a ti como a RECILAT TCO, para su posterior reciclaje.</p>
+      </details>
+      <details>
+        <summary>¿Cómo solicito un tambor?</summary>
+        <p>Escríbenos por WhatsApp al +56 9 6204 2769 o al correo recilattco@gmail.com y coordinamos la instalación del contenedor.</p>
+      </details>
+    </div>
+    <p class="rv"><a class="lnk faq-more" data-wa data-m="Hola RECILAT TCO, tengo una consulta que no encontré en las preguntas frecuentes." href="https://wa.me/56962042769">¿No encuentras tu pregunta? Escríbenos por WhatsApp →</a></p>
+  </div>
+</section>
+
 
 <section data-s class="sc top story">
   <div class="t panel">
