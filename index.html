@@ -119,6 +119,17 @@ h1,h2{letter-spacing:-.02em}
 .lnk.faq-more:hover{background:var(--ink);color:var(--bg1);text-decoration:none;transform:translateY(-2px)}
 /* escritorio: cuadro de fondo en el contacto para que se lea sobre la escena 3D */
 @media(min-width:800px){.cta-sc .panel{max-width:760px;padding:40px 44px;border-radius:28px;background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 18px 48px -22px rgba(0,0,0,.5)}}
+/* carrusel de puntos de reciclaje */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 85%;margin:0;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.car img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.car figure:first-of-type{margin-left:auto}.car figure:last-of-type{margin-right:auto}
+.car figcaption{padding:14px 18px;color:var(--mute);line-height:1.4}
+.car figcaption strong{display:block;color:var(--ink)}
+.car-nav{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.car-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--pri);background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer}
+@media(min-width:800px){.car figure{flex-basis:calc((100% - 32px)/3)}.car:not(:has(figure:nth-of-type(4)))+.car-nav{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -232,6 +243,18 @@ h1,h2{letter-spacing:-.02em}
 
 <section id="aceptamos" class="sc plain"><div class="wide"><div class="head"><p class="eyebrow rv">Clasificación</p><h2 class="rv">Qué aceptamos en el contenedor.</h2><p class="lead rv">Un solo contenedor para estos dos materiales.</p></div><div class="grid g2"><article class="card mat rv"><h3>Latas de bebidas</h3><p>Latas de aluminio de cervezas, jugos y gaseosas.</p><span class="chip lime">Aluminio</span></article><article class="card mat rv"><h3>Papel de aluminio</h3><p>Papel de aluminio usado.</p><span class="chip lime">Aluminio</span></article></div><div class="warn rv"><strong>Solo latas y papel aluminio en un solo contenedor</strong><span>Te compartimos las indicaciones para depositar el material.</span></div><p class="rv"><a class="lnk" data-wa data-m="Hola, tengo una duda sobre un material de reciclaje." href="https://wa.me/56962042769">¿Dudas con un material? Pregúntanos por WhatsApp →</a></p></div></section>
 
+<section id="puntos" class="sc plain" hidden>
+  <div class="wide">
+    <div class="head"><p class="eyebrow rv">Dónde hemos estado</p><h2 class="rv">Nuestros tambores en terreno.</h2><p class="lead rv">Eventos y lugares de Temuco y alrededores donde hemos dejado nuestros tambores.</p></div>
+    <div class="car" tabindex="0" role="region" aria-label="Fotos de tambores instalados">
+      <figure><img src="fotos/expo-flores.jpg" width="900" height="1200" alt="Tambor RECILAT TCO en Expo Flores Temuco" loading="lazy"><figcaption><strong>Expo Flores Temuco</strong>Participamos con nuestro tambor de reciclaje.</figcaption></figure>
+      <figure><img src="fotos/expo-sofo.jpg" width="899" height="1599" style="object-position:50% 85%" alt="Tambor RECILAT TCO en Expo SOFO Temuco" loading="lazy"><figcaption><strong>Expo SOFO Temuco</strong>Participamos con nuestro tambor de reciclaje.</figcaption></figure>
+      <figure><img src="fotos/expo-cholchol.jpg" width="900" height="1200" alt="Tambor RECILAT TCO en Expo Cholchol 2026" loading="lazy"><figcaption><strong>Expo Cholchol 2026</strong>Participamos en su segunda versión con nuestro tambor de reciclaje.</figcaption></figure>
+    </div>
+    <div class="car-nav"><button type="button" data-car="-1" aria-label="Foto anterior">←</button><button type="button" data-car="1" aria-label="Foto siguiente">→</button></div>
+  </div>
+</section>
+
 <section id="preguntas" class="sc plain">
   <div class="wide">
     <div class="head">
@@ -299,6 +322,10 @@ h1,h2{letter-spacing:-.02em}
 const MSG="Hola, quiero reciclar con RECILAT TCO. Me gustaría información sobre un tambor gratuito para mi casa, comunidad o negocio en Temuco.";
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href="https://wa.me/56962042769?text="+encodeURIComponent(a.dataset.m||MSG);a.target="_blank";a.rel="noopener"});
 const root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,mobile=innerWidth<800;
+// carrusel: la sección aparece solo si tiene al menos una foto
+const car=document.querySelector(".car");
+if(car&&car.querySelector("figure")){document.getElementById("puntos").hidden=false;
+document.querySelectorAll("[data-car]").forEach(b=>b.addEventListener("click",()=>{const f=car.querySelector("figure");car.scrollBy({left:Number(b.dataset.car)*(f.offsetWidth+16),behavior:"smooth"})}))}
 // encabezado: enlaces internos con scroll suave (también el botón "Conoce cómo funciona") y barra que se oculta al bajar y reaparece al subir
 const nav=document.querySelector(".nav");
 document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1),t=id&&document.getElementById(id);if(!t)return;ev.preventDefault();scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-(t.hasAttribute("data-s")?0:16)),behavior:reduce?"auto":"smooth"});try{history.replaceState(null,"","#"+id)}catch(e){}});
