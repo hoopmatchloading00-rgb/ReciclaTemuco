@@ -6,6 +6,17 @@
 <title>RECILAT TCO · Reciclaje de latas y papel de aluminio en Temuco</title>
 <meta name="description" content="Tambores metálicos gratuitos para reciclar latas y papel de aluminio en Temuco y sus alrededores. ¡Juntos por un planeta más limpio!">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="RECILAT TCO">
+<meta property="og:title" content="RECILAT TCO · Reciclaje de latas y papel de aluminio en Temuco">
+<meta property="og:description" content="Tambores metálicos gratuitos para reciclar latas y papel de aluminio en Temuco y sus alrededores.">
+<!-- Al publicar, cambiar por la dirección completa (https://.../og-image.jpg) -->
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -27,6 +38,8 @@ main,header{position:relative;z-index:2}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 5vw;background:var(--card);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20;transition:transform .3s ease}
 .nav.hide{transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - 6px))}
 .brand{font:800 1.1rem "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:none;letter-spacing:.02em}.brand b{color:var(--pri)}
+.brand img{display:block;height:56px;width:auto}
+.flogo{width:200px;height:auto;margin-bottom:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .pri{background:var(--pri);color:#fff;box-shadow:0 8px 24px -8px rgba(31,122,67,.7)}.pri:hover{background:#18633a}
@@ -104,6 +117,8 @@ h1,h2{letter-spacing:-.02em}
 @media(max-width:799px){.faq summary{padding:12px 16px;font-size:.98rem}.faq details p{padding:0 16px 16px;font-size:.95rem}}
 .lnk.faq-more{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:10px 22px;border-radius:999px;background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid var(--pri);color:var(--ink);text-decoration:none;transition:background .2s,color .2s,transform .2s}
 .lnk.faq-more:hover{background:var(--ink);color:var(--bg1);text-decoration:none;transform:translateY(-2px)}
+/* escritorio: cuadro de fondo en el contacto para que se lea sobre la escena 3D */
+@media(min-width:800px){.cta-sc .panel{max-width:760px;padding:40px 44px;border-radius:28px;background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 18px 48px -22px rgba(0,0,0,.5)}}
 </style>
 <script type="application/ld+json">
 {
@@ -123,7 +138,7 @@ h1,h2{letter-spacing:-.02em}
    "name": "¿Quién puede pedir un tambor?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Condominios, comunidades, pubs, establecimientos, parques y organizaciones, y también personas particulares en sus casas, en Temuco y alrededores."
+    "text": "Condominios, comunidades, pubs, establecimientos, parques y organizaciones en Temuco y alrededores. Las personas particulares también pueden pedirlo para su casa: contáctanos y, si tenemos tambores disponibles, coordinamos."
    }
   },
   {
@@ -147,7 +162,7 @@ h1,h2{letter-spacing:-.02em}
    "name": "¿Cómo y cuándo retiran el material?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Retiramos cuando el tambor está lleno hasta 3/4. Entonces coordinamos el retiro directamente por teléfono, en un día y horario que acomode tanto a ti como a RECILAT TCO, para su posterior reciclaje."
+    "text": "Cuando el tambor esté lleno hasta 3/4 o más, te conviene avisarnos por teléfono o WhatsApp: coordinamos un día y horario que nos acomode a ambos, lo retiramos para su reciclaje y reponemos uno vacío. Además, cuando tenemos tiempo, pasamos a revisar qué tan llenos están los tambores."
    }
   },
   {
@@ -167,7 +182,7 @@ h1,h2{letter-spacing:-.02em}
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="ld" aria-hidden="true"><i></i></div>
 <header class="nav">
-  <a class="brand" href="#inicio">RECILAT <b>TCO</b></a>
+  <a class="brand" href="#inicio"><img src="logo.svg" width="960" height="515" alt="RECILAT TCO, empresa recicladora"></a>
   <a class="btn wa sm" data-wa href="https://wa.me/56962042769">WhatsApp</a>
 </header>
 <main>
@@ -196,7 +211,7 @@ h1,h2{letter-spacing:-.02em}
     <div class="grid">
       <article class="card rv"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="14" rx="18" ry="6"/><path d="M14 14v34c0 3.3 8 6 18 6s18-2.7 18-6V14"/><path d="M14 28c0 3.3 8 6 18 6s18-2.700 18-6"/></svg><span class="n">1</span><h3>Solicita tu tambor.</h3><p>Coordinamos contigo la instalación de un contenedor metálico gratuito.</p></article>
       <article class="card rv"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="14" width="24" height="40" rx="5"/><path d="M20 24h24M20 44h24M26 10h12M32 4v6"/></svg><span class="n">2</span><h3>Junta tus reciclables.</h3><p>Deposita las latas y el papel de aluminio aceptados en el contenedor, siguiendo las indicaciones que entreguemos.</p></article>
-      <article class="card rv"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a22 22 0 0 1 38-6M52 42a22 22 0 0 1-38 6"/><path d="M52 6v10H42M12 58V48h10"/></svg><span class="n">3</span><h3>Coordinamos el retiro.</h3><p>Nos contactas y organizamos la recogida del material acumulado.</p></article>
+      <article class="card rv"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a22 22 0 0 1 38-6M52 42a22 22 0 0 1-38 6"/><path d="M52 6v10H42M12 58V48h10"/></svg><span class="n">3</span><h3>Avísanos y lo retiramos.</h3><p>Cuando tu tambor esté lleno, contáctanos: retiramos el material y te dejamos uno vacío.</p></article>
     </div>
   </div>
 </section>
@@ -209,6 +224,7 @@ h1,h2{letter-spacing:-.02em}
       <article class="card rv"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M14 18h26v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4zM40 24h6a6 6 0 0 1 0 14h-6M14 18c0-6 8-6 8-10 0 4 8 4 8 0 0 4 10 4 10 10"/></svg><h3>Pubs y establecimientos</h3><p>Facilita la recolección de latas en tu local y súmate a una iniciativa de reciclaje colectivo.</p><a class="lnk" data-wa data-m="Hola RECILAT TCO, administro un pub o local en Temuco y me gustaría sumar el contenedor." href="https://wa.me/56962042769">Pedir para mi pub o local →</a></article>
       <article class="card rv"><svg class="ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="24" r="16"/><path d="M32 40v18M22 58h20M32 48l8-8M32 44l-8-8"/></svg><h3>Parques y organizaciones</h3><p>Promueve la colaboración comunitaria para mantener plazas y áreas verdes más limpias.</p><a class="lnk" data-wa data-m="Hola RECILAT TCO, quisiera consultar por un contenedor para un espacio público o parque." href="https://wa.me/56962042769">Pedir para mi espacio público →</a></article>
     </div>
+    <p class="rv"><a class="lnk faq-more" data-wa data-m="Hola RECILAT TCO, quisiera saber si hay un tambor disponible para mi casa." href="https://wa.me/56962042769">¿Es para tu casa? Consulta disponibilidad →</a></p>
   </div>
 </section>
 
@@ -229,7 +245,7 @@ h1,h2{letter-spacing:-.02em}
       </details>
       <details>
         <summary>¿Quién puede pedir un tambor?</summary>
-        <p>Condominios, comunidades, pubs, establecimientos, parques y organizaciones, y también personas particulares en sus casas, en Temuco y alrededores.</p>
+        <p>Condominios, comunidades, pubs, establecimientos, parques y organizaciones en Temuco y alrededores. Las personas particulares también pueden pedirlo para su casa: contáctanos y, si tenemos tambores disponibles, coordinamos.</p>
       </details>
       <details>
         <summary>¿Qué puedo depositar y cómo?</summary>
@@ -241,7 +257,7 @@ h1,h2{letter-spacing:-.02em}
       </details>
       <details>
         <summary>¿Cómo y cuándo retiran el material?</summary>
-        <p>Retiramos cuando el tambor está lleno hasta 3/4. Entonces coordinamos el retiro directamente por teléfono, en un día y horario que acomode tanto a ti como a RECILAT TCO, para su posterior reciclaje.</p>
+        <p>Cuando el tambor esté lleno hasta 3/4 o más, te conviene avisarnos por teléfono o WhatsApp: coordinamos un día y horario que nos acomode a ambos, lo retiramos para su reciclaje y reponemos uno vacío. Además, cuando tenemos tiempo, pasamos a revisar qué tan llenos están los tambores.</p>
       </details>
       <details>
         <summary>¿Cómo solicito un tambor?</summary>
@@ -266,12 +282,12 @@ h1,h2{letter-spacing:-.02em}
     <h2 class="rv">Démosle una nueva vida al aluminio.</h2>
     <p class="lead rv">¿Quieres implementar un punto de reciclaje en tu comunidad o negocio? Conversemos.</p>
     <div class="cta rv"><a class="btn wa" data-wa href="https://wa.me/56962042769">Contactar por WhatsApp</a></div>
-    <p class="info rv"><span>✉ <a href="mailto:recilattco@gmail.com">recilattco@gmail.com</a></span><span>📞 <a href="tel:+56962042769">+56 9 6204 2769</a></span><span>📍 Temuco y alrededores, Chile</span><span>Facebook: Recilat Tco</span></p>
+    <p class="info rv"><span>✉ <a href="mailto:recilattco@gmail.com">recilattco@gmail.com</a></span><span>📞 <a href="tel:+56962042769">+56 9 6204 2769</a></span><span>📍 Temuco y alrededores, Chile</span><span>Facebook: <a href="https://www.facebook.com/profile.php?id=61595793874972" target="_blank" rel="noopener">Recilat Tco</a></span></p>
     <p class="slogan rv">¡Juntos por un planeta más limpio!</p>
   </div>
 </section>
 </main>
-<footer><strong>RECILAT TCO</strong> · Empresa recicladora de latas y papel de aluminio<br>© 2026 RECILAT TCO · Temuco y alrededores, Chile<br><small>Modelos 3D (<a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>): <a href="https://sketchfab.com/3d-models/stainless-steel-oil-drum-7020e9758ebe45899d8bd7e01dfda15d" target="_blank" rel="noopener">“Stainless steel oil drum”</a> por mellais · <a href="https://sketchfab.com/3d-models/lata-para-mockups-7a1bda2bef0049d8a9d85652c363ce60" target="_blank" rel="noopener">“Lata para mockups”</a> por Felipe Garcia · <a href="https://sketchfab.com/3d-models/modulo-de-flores-b0e875cb380247aea5f648da6266095c" target="_blank" rel="noopener">“Modulo De Flores”</a> por Lucas Eliel</small></footer>
+<footer><img class="flogo" src="logo.svg" width="960" height="515" alt="" loading="lazy"><br><strong>RECILAT TCO</strong> · Empresa recicladora de latas y papel de aluminio<br>© 2026 RECILAT TCO · Temuco y alrededores, Chile<br><small>Modelos 3D (<a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, colores y materiales adaptados): <a href="https://sketchfab.com/3d-models/stainless-steel-oil-drum-7020e9758ebe45899d8bd7e01dfda15d" target="_blank" rel="noopener">“Stainless steel oil drum”</a> por mellais · <a href="https://sketchfab.com/3d-models/lata-para-mockups-7a1bda2bef0049d8a9d85652c363ce60" target="_blank" rel="noopener">“Lata para mockups”</a> por Felipe Garcia · <a href="https://sketchfab.com/3d-models/modulo-de-flores-b0e875cb380247aea5f648da6266095c" target="_blank" rel="noopener">“Modulo De Flores”</a> por Lucas Eliel</small></footer>
 <a class="btn wa bar" data-wa data-m="Hola, RECILAT TCO. Quiero solicitar un contenedor gratuito." href="https://wa.me/56962042769">Pedir contenedor gratis por WhatsApp</a>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -280,7 +296,7 @@ h1,h2{letter-spacing:-.02em}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 (()=>{
-const MSG="Hola, quiero reciclar con RECILAT TCO. Me gustaría información sobre un tambor gratuito para mi comunidad o negocio en Temuco.";
+const MSG="Hola, quiero reciclar con RECILAT TCO. Me gustaría información sobre un tambor gratuito para mi casa, comunidad o negocio en Temuco.";
 document.querySelectorAll("[data-wa]").forEach(a=>{a.href="https://wa.me/56962042769?text="+encodeURIComponent(a.dataset.m||MSG);a.target="_blank";a.rel="noopener"});
 const root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,mobile=innerWidth<800;
 // encabezado: enlaces internos con scroll suave (también el botón "Conoce cómo funciona") y barra que se oculta al bajar y reaparece al subir
@@ -464,7 +480,7 @@ K=s.map((e,i)=>cl(e.offsetTop/mx));K.push(1);for(let i=1;i<K.length;i++)K[i]=Mat
 }
 function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();camK=mobile?Math.min(1.25,Math.max(.8,.5/cam.aspect)):1;calcK()}
 ScrollTrigger.create({start:0,end:"max",onUpdate:s=>{pT=s.progress;document.querySelector(".scroll").style.opacity=pT>.03?0:1}});
-ScrollTrigger.addEventListener("refresh",calcK);let lw=innerWidth,lh=innerHeight;addEventListener("resize",()=>{if(mobile&&innerWidth===lw&&Math.abs(innerHeight-lh)<160)return;lw=innerWidth;lh=innerHeight;size()});size();
+ScrollTrigger.addEventListener("refresh",calcK);document.querySelectorAll(".faq details").forEach(d=>d.addEventListener("toggle",()=>ScrollTrigger.refresh()));let lw=innerWidth,lh=innerHeight;addEventListener("resize",()=>{if(mobile&&innerWidth===lw&&Math.abs(innerHeight-lh)<160)return;lw=innerWidth;lh=innerHeight;size()});size();
 const P0=new THREE.Vector3(),C=new THREE.Vector3(),P2=new THREE.Vector3();
 function render(t){
  const e=reduce?0:t;pS=reduce?0:pS+(pT-pS)*(1-Math.pow(mobile?.89:.91,Math.min(gsap.ticker.deltaRatio(),3)));
